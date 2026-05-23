@@ -1,0 +1,40 @@
+-- 1)
+select cidade ,count(*)
+from clientes 
+group by cidade;
+-- 2)
+select cidade , avg(idade)
+from clientes 
+group by cidade;
+-- 3)
+select categoria , count(*) 
+from produtos 
+group by categoria;
+-- 4)
+select categoria , avg(preco)
+from produtos 
+group by categoria;
+-- 5)
+select categoria , count(*)
+from produtos 
+group by categoria having count(*) > 5;
+-- 6)
+select categoria , sum(estoque * preco) as valor_estoque
+from produtos 
+group by categoria;
+-- 7)
+select categoria , sum(estoque * preco) as valor_estoque 
+from produtos 
+group by categoria having sum(estoque*preco) > 2.00; 
+-- 8)
+select year(data_cadastro), count(*) 
+from clientes 
+group by year (data_cadastro); 
+-- 9)
+select categoria , avg(estoque) 
+from produtos 
+group by categoria having avg(estoque) > 20.00; 
+-- 10)
+select categoria, min(estoque), max(estoque) 
+from produtos 
+group by categoria
